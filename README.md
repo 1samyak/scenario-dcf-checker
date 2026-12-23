@@ -1,72 +1,45 @@
-# scenario-dcf-checker
+# Scenario DCF checker
 
-Audit discounted cash-flow scenarios, terminal assumptions and sensitivity consistency.
+When a DCF spreadsheet silently displays an impossible terminal-growth combination, an enormous number can look like a legitimate valuation. This checker keeps assumptions, discounted cash flows, value bridge and sensitivity cells together. Invalid cells receive a reason instead of a number.
 
-## Quick start
+## Run a printable workbook
 
-Python 3.10+, standard library only. No API key or market-data feed.
-
-```sh
-python scenario_dcf_checker.py example.json
-python scenario_dcf_checker.py workbook-example.json --html workbook.html
-python -m unittest -v
-```
-
-To integrate into a pipeline, import `analyze(payload)` or pass a JSON object on stdin with `python scenario_dcf_checker.py -`.
-Successful runs emit a JSON report. Decimal outputs serialize as strings to preserve precision. Malformed input exits with status 2 and an error on stderr.
-
-## Offline sensitivity workbook
-
-Open the generated `workbook.html` directly in any modern browser, even without internet access. Or download and open [the pre-generated synthetic example](workbook-example.html). It contains the exact same base scenario and sensitivity calculations as the JSON output, rounded for readability.
-
-**Why it exists:** a spreadsheet that returns a blank cell or enormous terminal value can conceal assumptions that are mathematically invalid. This tool keeps the model inputs, discounted flow schedule and value bridge together, then names the invalid rate/growth combinations explicitly. It makes audit findings portable without emailing an editable spreadsheet or relying on a proprietary app.
+Python 3.10+, standard library only.
 
 ```sh
 python scenario_dcf_checker.py workbook-example.json --html workbook.html > report.json
 ```
 
-The CLI writes the HTML to the requested file and retains JSON on stdout, preserving the original automation interface. Use `--html -` to emit only HTML on stdout. The report has no JavaScript, tracking, external assets, internet calls or pricing sources. Keyboard-focusable tables, textual invalid-case explanations and printed value labels avoid relying on color alone.
+Open `workbook.html` locally. You can also download and open the [pre-generated synthetic workbook](workbook-example.html). It works offline: there is no JavaScript, remote font, tracker, pricing feed or sign-in. Tables are keyboard-focusable; invalid outcomes and the base cell are labelled in text rather than indicated by color alone.
 
-**Worked synthetic comparison** (INR millions, no real issuer):
-- Given the explicit assumptions in `workbook-example.json`, five annual FCF amounts are 480, 515, 580, 640 and 720.
-- With WACC/discount rate 11.5%, perpetual growth 3.5%, and supplied net debt of 1,250, the forecast PV is 2,095.02, terminal PV is 5,405.16 and illustrative equity value is 6,250.18.
-- The sensitivity axes include an intentionally inconsistent WACC of 8% with growth of 9%. Instead of returning an unreliable negative terminal value, the checker marks that cell **Invalid** and explains why. The remaining 24 grid cells are present. That is an audit finding, not an investment conclusion.
+### Example: a fictional manufacturer
 
-Use optional `label`, `currency_units` and ISO `as_of` fields in the HTML report to keep input lineage clear. They are user-provided report labels, not verified market information. The JSON calculation API (`analyze`) remains unchanged. The `render_html(payload)` function generates a standalone report as a string for integration into a dev pipeline.
+All values in the supplied [workbook example](workbook-example.json) are synthetic INR millions. The five explicit annual FCF forecasts are 480, 515, 580, 640 and 720, with an 11.5% discount rate, 3.5% perpetual growth and net debt of 1,250.
 
-### Important conventions
+| Value component | INR million |
+| --- | ---: |
+| Present value of explicit forecasts | 2,095.02 |
+| Present value of terminal cash flows | 5,405.16 |
+| Enterprise value | 7,500.18 |
+| Less net debt | 1,250.00 |
+| Equity value | 6,250.18 |
 
-Sensitivity changes only discount rate and perpetual growth; forecast cash flows and net debt remain constant. It does not automatically re-model revenue, margins, FX or debt for each scenario. Cash flows are annual end-of-period unlevered cash flows; all values must use the same currency and reporting scale. No default WACC, growth, market price or risk recommendation is supplied.
+The 5×5 grid includes an intentionally invalid combination: discount rate 8%, perpetual growth 9%. That cell has an explanation, not a negative terminal-value calculation. The other 24 cells are valid under the supplied formula assumptions. The grid is not a directional signal.
 
-## Example input
+## CLI and library
 
-```json
-{
-  "annual_cash_flows": [
-    100,
-    110,
-    120
-  ],
-  "discount_rate": 0.1,
-  "terminal_growth": 0.02,
-  "net_debt": 50,
-  "sensitivity_rates": [
-    0.08,
-    0.1,
-    0.12
-  ],
-  "sensitivity_growths": [
-    0,
-    0.02,
-    0.1
-  ]
-}
+```sh
+python scenario_dcf_checker.py example.json
+python scenario_dcf_checker.py workbook-example.json --html - > report.html
+python -m unittest -v
 ```
 
-## Interpretation and boundaries
+The original CLI emits JSON with Decimal values as strings; using `--html PATH` additionally writes the workbook, while `--html -` emits only HTML to stdout. `analyze(payload)` returns the calculations and `render_html(payload)` returns an offline report string. Optional `label`, `currency_units` and ISO `as_of` fields document the supplied inputs. The HTML display rounds numbers; the JSON preserves decimal calculation precision.
 
-Inputs are annual end-of-year unlevered cash flows (one currency and scale), discount rate and perpetual growth as decimals, and net debt on the same valuation date. Cash flows are discounted explicitly; terminal-year cash flow grows once, then discounted perpetuity is added. Invalid sensitivity cells are labelled instead of inventing a value. A high terminal-value fraction is a diagnostic, not a risk rating. Not suitable for financial institutions, distressed firms, negative terminal normalized FCF or inconsistent real/nominal assumptions. No market price or target recommendation is produced.
+## Model boundaries
 
-All included numbers are synthetic. The tool is for audit and software-development use, not investment recommendations or an assertion of regulatory/accounting compliance.
+Cash flows are supplied annual end-of-year unlevered forecasts in a single currency and scale. Net debt must be from the same valuation date. A terminal-year cash flow grows once before using a perpetuity; positive discount rate and growth strictly below the discount rate are required, with positive terminal FCF. The tool flags a high terminal-value share and marks invalid grid combinations.
+
+The sensitivity analysis changes only discount rate and terminal growth, leaving FCF and net debt constant. It does not dynamically remodel revenue, margins, FX or financing. No minority-interest, non-operating asset or share-count adjustments are made. The simplified model is inappropriate for distressed firms, financial institutions, non-positive terminal FCF or inconsistent real/nominal assumptions. Inputs are not verified forecasts and no default discount rate, market price or investment recommendation is supplied.
 
 MIT licensed.
