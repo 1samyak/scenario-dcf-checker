@@ -1,0 +1,20 @@
+{
+  "annual_cash_flows": [
+    100,
+    110,
+    120
+  ],
+  "discount_rate": 0.1,
+  "terminal_growth": 0.02,
+  "net_debt": 50,
+  "sensitivity_rates": [
+    0.08,
+    0.1,
+    0.12
+  ],
+  "sensitivity_growths": [
+    0,
+    0.02,
+    0.1
+  ]
+}

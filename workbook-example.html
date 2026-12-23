@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Synthetic industrial manufacturer | DCF sensitivity workbook</title>
+<style>
+:root{--ink:#182b37;--muted:#455d6d;--border:#d5dfe3;--paper:#fff;--bg:#eef3f5;--blue:#245779;--terminal:#7560a4;--warn:#7e3714}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:24px}
+header{border-bottom:2px solid var(--blue);padding:4px 0 18px;margin-bottom:20px}
+.eyebrow{text-transform:uppercase;font-weight:700;letter-spacing:.1em;color:var(--blue);font-size:12px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:.25rem 0 .4rem;line-height:1.13}
+h2{font-size:1.25rem;margin:0 0 12px}
+p{margin:.5rem 0 1rem}
+.muted{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi,section{background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:18px}
+.kpi dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.kpi dd{margin:8px 0;font-weight:720;font-size:1.45rem;font-variant-numeric:tabular-nums}
+section{margin:16px 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+dl.facts{display:grid;grid-template-columns:minmax(110px,1fr) minmax(110px,1fr);gap:0;margin:0}
+.facts dt,.facts dd{border-bottom:1px solid var(--border);padding:6px 0;margin:0}
+.facts dd{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
+.notice{border-left:4px solid var(--warn);background:#fff0e8;padding:12px 16px;margin:14px 0;color:#572b15}
+.notice.neutral{background:#eaf2f6;border-color:var(--blue);color:var(--ink)}
+.notice ul{margin:.25rem 0}
+.composition{height:22px;display:flex;border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.flow-bar,.flow-key{background:var(--blue)}.terminal-bar,.terminal-key{background:var(--terminal)}
+.key{width:.8em;height:.8em;display:inline-block;border-radius:2px;margin-right:.2em}
+.legend{font-size:.85rem;color:var(--muted);margin-top:7px}
+.scroll{overflow-x:auto;max-width:100%;padding-bottom:4px}
+.scroll:focus{outline:2px solid var(--blue);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:600;font-size:.85rem;margin:0 0 9px;color:var(--muted)}
+th,td{border:1px solid var(--border);padding:9px 10px;text-align:right}
+th{background:#eaf2f6;font-weight:650}
+th[scope=row]{text-align:left}
+td.invalid{text-align:left;color:#7e3714;background:#fff0e8;white-space:normal;min-width:150px}
+td.base{outline:2px solid var(--blue);outline-offset:-3px;background:#edf5f9}
+.base-marker{display:block;font-size:.72rem;color:#245779;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);margin:20px 0}
+@media(max-width:600px){main{padding:13px}.two-col{grid-template-columns:1fr}section,.kpi{padding:13px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.scroll{overflow:visible}section{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Scenario DCF Checker / Offline workbook</div>
+<h1>Synthetic industrial manufacturer</h1><p class="muted">Valuation date: 2026-12-31 &middot; Units: INR millions (synthetic)</p>
+<p>Input-driven model audit only. No market price, rating, recommendation or default valuation assumptions.</p></header>
+<dl class="kpis" aria-label="Base scenario values">
+<div class="kpi"><dt>Enterprise value</dt><dd>7,500.18</dd></div>
+<div class="kpi"><dt>Equity value</dt><dd>6,250.18</dd></div>
+<div class="kpi"><dt>PV terminal share</dt><dd>72.07%</dd></div>
+<div class="kpi"><dt>Valid sensitivity cells</dt><dd>24 / 25</dd></div></dl>
+<aside class="notice neutral" aria-label="Model diagnostics">No built-in concentration diagnostic triggered. This is not evidence of valuation accuracy.</aside>
+<section>
+<h2>Assumptions &amp; value bridge</h2>
+<div class="two-col">
+<div><h3>Base assumptions</h3><dl class="facts"><dt>WACC / discount rate</dt><dd>11.50%</dd>
+<dt>Perpetual growth</dt><dd>3.50%</dd><dt>Forecast years</dt><dd>5</dd>
+<dt>Terminal year FCF</dt><dd>720.00</dd>
+<dt>Next-year terminal FCF</dt><dd>745.20</dd>
+<dt>Undiscounted terminal value</dt><dd>9,315.00</dd></dl></div>
+<div><h3>Present value composition</h3><div class="composition" role="img" aria-label="Present value composition: 27.93% forecast cash flows, 72.07% terminal value"><span class="flow-bar" style="width:27.9329%"></span><span class="terminal-bar" style="width:72.0671%"></span></div><p class="legend"><span class="key flow-key"></span> Forecast cash flows <span class="key terminal-key"></span> Terminal value.</p><dl class="facts">
+<dt>Forecast PV</dt><dd>2,095.02</dd><dt>Terminal PV</dt><dd>5,405.16</dd>
+<dt>Enterprise value</dt><dd>7,500.18</dd><dt>Less net debt</dt><dd>1,250.00</dd>
+<dt>Equity value</dt><dd>6,250.18</dd></dl></div>
+</div></section>
+<section><h2>Forecast cash-flow schedule</h2><div class="scroll" tabindex="0" role="region" aria-label="Forecast table">
+<table><caption>End-of-year cash flows discounted using the base rate. Display rounded; calculations use Decimal.</caption>
+<thead><tr><th scope="col">Period</th><th scope="col">Unlevered FCF</th><th scope="col">Discount factor</th><th scope="col">Present value</th></tr></thead>
+<tbody><tr><th scope="row">Year 1</th><td>480.00</td><td>0.896861</td><td>430.49</td></tr><tr><th scope="row">Year 2</th><td>515.00</td><td>0.804360</td><td>414.25</td></tr><tr><th scope="row">Year 3</th><td>580.00</td><td>0.721399</td><td>418.41</td></tr><tr><th scope="row">Year 4</th><td>640.00</td><td>0.646994</td><td>414.08</td></tr><tr><th scope="row">Year 5</th><td>720.00</td><td>0.580264</td><td>417.79</td></tr></tbody><tfoot><tr><th scope="row" colspan="3">Total forecast PV</th><td>2,095.02</td></tr></tfoot></table></div></section>
+<section><h2>Equity-value sensitivity</h2><p>24 valid, 1 invalid combinations. Base assumption cell is outlined when present.
+The grid is a numerical scenario comparison, not a directional signal.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="WACC by perpetual growth grid">
+<table><caption>Rows = discount rate; columns = perpetual growth. Values are equity values in the supplied units.</caption>
+<thead><tr><th scope="col">WACC ↓ / growth →</th><th scope="col">0.00%</th><th scope="col">2.00%</th><th scope="col">3.50%</th><th scope="col">5.00%</th><th scope="col">9.00%</th></tr></thead>
+<tbody><tr><th scope="row">8.00%</th><td>7,182.08</td><td>9,387.17</td><td>12,327.29</td><td>18,207.53</td><td class="invalid"><strong>Invalid</strong><br><small>growth must be greater than -100% and less than discount rate</small></td></tr><tr><th scope="row">9.50%</th><td>5,776.52</td><td>7,182.31</td><td>8,851.69</td><td>11,633.99</td><td>100,667.50</td></tr><tr><th scope="row">11.50%</th><td>4,477.97</td><td>5,330.76</td><td class="base">6,250.18<small class="base-marker">Base assumptions</small></td><td>7,593.93</td><td>19,060.67</td></tr><tr><th scope="row">13.50%</th><td>3,568.79</td><td>4,127.71</td><td>4,693.61</td><td>5,459.24</td><td>9,996.34</td></tr><tr><th scope="row">15.00%</th><td>3,048.50</td><td>3,470.72</td><td>3,883.76</td><td>4,420.71</td><td>7,165.13</td></tr></tbody></table></div></section>
+<section><h2>Model boundaries</h2><p>Discounting assumes annual end-of-year unlevered cash flows, one currency and scale, internally consistent real or nominal inputs, positive discount rates and positive terminal-year free cash flow. Perpetual growth must be greater than −100% and strictly below the discount rate. Net debt is supplied by the user; the simple EV-to-equity bridge does not adjust for minority interests, non-operating assets or share counts.</p>
+<p>Terminal share is a sensitivity diagnostic, not a risk score. Invalid assumptions are never treated as zero-value cells. No forecasts, probabilities, peer multiples, live prices or investment advice are generated.</p></section>
+<footer>Generated deterministically from supplied inputs; report contains no scripts, external fonts, tracking, remote assets or network requests. Keep the JSON input and report for reproducibility.</footer>
+</main></body></html>

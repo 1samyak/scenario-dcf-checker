@@ -1,0 +1,11 @@
+{
+  "label": "Synthetic industrial manufacturer",
+  "as_of": "2026-12-31",
+  "currency_units": "INR millions (synthetic)",
+  "annual_cash_flows": [480, 515, 580, 640, 720],
+  "discount_rate": 0.115,
+  "terminal_growth": 0.035,
+  "net_debt": 1250,
+  "sensitivity_rates": [0.08, 0.095, 0.115, 0.135, 0.15],
+  "sensitivity_growths": [0, 0.02, 0.035, 0.05, 0.09]
+}
