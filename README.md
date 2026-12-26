@@ -2,11 +2,17 @@
 
 When a DCF spreadsheet silently displays an impossible terminal-growth combination, an enormous number can look like a legitimate valuation. This checker keeps assumptions, discounted cash flows, value bridge and sensitivity cells together. Invalid cells receive a reason instead of a number.
 
+![Fictional DCF value bridge: 2,095.02 forecast PV, 5,405.16 terminal PV and 6,250.18 equity value.](example-preview.svg)
+
+[View the example report source](workbook-example.html) — download and open locally to interact with or view the complete report.
+
 ## Run a printable workbook
 
 Python 3.10+, standard library only.
 
 ```sh
+git clone https://github.com/1samyak/scenario-dcf-checker.git
+cd scenario-dcf-checker
 python scenario_dcf_checker.py workbook-example.json --html workbook.html > report.json
 ```
 
